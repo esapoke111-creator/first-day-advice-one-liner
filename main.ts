@@ -11,8 +11,8 @@ import { mkdirSync, writeFileSync } from 'node:fs';
 const LINE =
   'Start a notebook on day one: names, preferences, promises. Trust is mostly remembering what mattered yesterday.';
 
-if (LINE.length > 140 || LINE.includes('\n')) {
-  throw new Error(`entry line must be one line of at most 140 characters, got ${LINE.length}`);
+if (LINE.length > 140 || LINE.includes('\n') || LINE.trim().length === 0) {
+  throw new Error(`entry line must be one non-empty line of at most 140 characters, got ${LINE.length}`);
 }
 
 mkdirSync('/output', { recursive: true });
